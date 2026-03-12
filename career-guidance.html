@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance - EduFinder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduFinder</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="colleges.html">Colleges</a></li>
+                <li><a href="aptitude-test.html">Aptitude Test</a></li>
+                <li><a href="career-guidance.html" class="active">Career Guidance</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="guidance-container">
+        <div class="container">
+            <h1 class="section-title">Career Guidance</h1>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">
+                Get personalized recommendations based on your aptitude test results and interests
+            </p>
+
+            <div id="guidanceContent">
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-clipboard-check" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h3>Take the Aptitude Test First</h3>
+                    <p>Complete our comprehensive aptitude test to get personalized career guidance and college recommendations.</p>
+                    <a href="aptitude-test.html" class="btn btn-primary" style="margin-top: 1rem;">Take Aptitude Test</a>
+                </div>
+            </div>
+
+            <div class="recommendations" id="recommendationsContainer" style="display: none;">
+                <!-- Recommendations will be loaded here -->
+            </div>
+
+            <div class="detail-section" style="margin-top: 3rem;">
+                <h2>Career Paths</h2>
+                <div class="info-grid">
+                    <div class="recommendation-card">
+                        <h3><i class="fas fa-laptop-code"></i> Engineering</h3>
+                        <p>Pursue a career in engineering with specializations in Computer Science, Mechanical, Electrical, Civil, or Chemical Engineering. Top colleges offer excellent placement opportunities.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li><i class="fas fa-check"></i> High demand in tech industry</li>
+                            <li><i class="fas fa-check"></i> Competitive salaries</li>
+                            <li><i class="fas fa-check"></i> Global opportunities</li>
+                        </ul>
+                    </div>
+                    <div class="recommendation-card">
+                        <h3><i class="fas fa-briefcase"></i> Management</h3>
+                        <p>Excel in business management with MBA programs from top B-schools. Develop leadership skills and strategic thinking for corporate success.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li><i class="fas fa-check"></i> Leadership roles</li>
+                            <li><i class="fas fa-check"></i> Diverse career options</li>
+                            <li><i class="fas fa-check"></i> High earning potential</li>
+                        </ul>
+                    </div>
+                    <div class="recommendation-card">
+                        <h3><i class="fas fa-chart-line"></i> Data Science & Analytics</h3>
+                        <p>Combine technical skills with business acumen. Data science careers are in high demand across industries.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li><i class="fas fa-check"></i> Growing field</li>
+                            <li><i class="fas fa-check"></i> High salary potential</li>
+                            <li><i class="fas fa-check"></i> Multiple industry options</li>
+                        </ul>
+                    </div>
+                    <div class="recommendation-card">
+                        <h3><i class="fas fa-microscope"></i> Research & Development</h3>
+                        <p>Pursue advanced degrees and contribute to innovation. Research careers offer intellectual fulfillment and impact.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li><i class="fas fa-check"></i> Innovation opportunities</li>
+                            <li><i class="fas fa-check"></i> Academic and industry paths</li>
+                            <li><i class="fas fa-check"></i> Intellectual growth</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section" style="margin-top: 3rem;">
+                <h2>Tips for Choosing the Right College</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong><i class="fas fa-star"></i> Consider Rankings</strong>
+                        <p style="margin-top: 0.5rem;">Top-ranked colleges often have better resources, faculty, and placement opportunities.</p>
+                    </div>
+                    <div class="info-item">
+                        <strong><i class="fas fa-rupee-sign"></i> Budget Planning</strong>
+                        <p style="margin-top: 0.5rem;">Consider total cost including tuition, housing, and living expenses. Look for scholarship opportunities.</p>
+                    </div>
+                    <div class="info-item">
+                        <strong><i class="fas fa-map-marker-alt"></i> Location Matters</strong>
+                        <p style="margin-top: 0.5rem;">Consider proximity to home, job markets, and lifestyle preferences when choosing location.</p>
+                    </div>
+                    <div class="info-item">
+                        <strong><i class="fas fa-briefcase"></i> Placement Record</strong>
+                        <p style="margin-top: 0.5rem;">Research placement statistics, average salaries, and companies that recruit from the college.</p>
+                    </div>
+                    <div class="info-item">
+                        <strong><i class="fas fa-book"></i> Course Curriculum</strong>
+                        <p style="margin-top: 0.5rem;">Review the courses offered and ensure they align with your career goals and interests.</p>
+                    </div>
+                    <div class="info-item">
+                        <strong><i class="fas fa-users"></i> Campus Culture</strong>
+                        <p style="margin-top: 0.5rem;">Consider the campus environment, student support services, and extracurricular opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduFinder</h3>
+                    <p>Your trusted partner in finding the perfect college for your future.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="colleges.html">Browse Colleges</a></li>
+                        <li><a href="aptitude-test.html">Aptitude Test</a></li>
+                        <li><a href="career-guidance.html">Career Guidance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { db, auth } from './js/firebase-config.js';
+        import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        
+        async function loadCareerGuidance() {
+            const user = auth.currentUser;
+            const guidanceContent = document.getElementById('guidanceContent');
+            const recommendationsContainer = document.getElementById('recommendationsContainer');
+            
+            if (!user) {
+                return; // Show default message
+            }
+            
+            try {
+                const docRef = doc(db, 'testResults', user.uid);
+                const docSnap = await getDoc(docRef);
+                
+                if (docSnap.exists()) {
+                    const results = docSnap.data();
+                    displayRecommendations(results);
+                    guidanceContent.style.display = 'none';
+                    recommendationsContainer.style.display = 'grid';
+                }
+            } catch (error) {
+                console.error('Error loading test results:', error);
+            }
+        }
+        
+        function displayRecommendations(results) {
+            const container = document.getElementById('recommendationsContainer');
+            
+            let recommendations = [];
+            
+            // Based on scores, recommend career paths
+            if (results.quantitativeScore >= 7) {
+                recommendations.push({
+                    title: 'Engineering Programs',
+                    description: 'Your strong quantitative skills make you an excellent candidate for engineering programs. Consider Computer Science, Mechanical, or Electrical Engineering.',
+                    colleges: ['IIT Delhi', 'IIT Bombay', 'MIT', 'Stanford']
+                });
+            }
+            
+            if (results.verbalScore >= 7) {
+                recommendations.push({
+                    title: 'Management Programs',
+                    description: 'Your excellent verbal skills indicate you would excel in management programs. Consider MBA or Business Administration courses.',
+                    colleges: ['IIM Bangalore', 'IIM Ahmedabad', 'Stanford GSB', 'Harvard Business School']
+                });
+            }
+            
+            if (results.percentage >= 80) {
+                recommendations.push({
+                    title: 'Top-Tier Universities',
+                    description: 'With your excellent overall performance, you should consider applying to top-ranked universities both in India and abroad.',
+                    colleges: ['IITs', 'IIMs', 'MIT', 'Stanford', 'Cambridge']
+                });
+            }
+            
+            if (results.generalKnowledgeScore >= 7) {
+                recommendations.push({
+                    title: 'Well-Rounded Programs',
+                    description: 'Your strong general knowledge shows you are well-prepared for diverse academic programs and interdisciplinary studies.',
+                    colleges: ['Liberal Arts Programs', 'Interdisciplinary Studies']
+                });
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    title: 'General Recommendations',
+                    description: 'Consider exploring various programs and taking additional preparation to strengthen your profile.',
+                    colleges: ['Explore all options', 'Focus on areas of interest']
+                });
+            }
+            
+            container.innerHTML = recommendations.map(rec => `
+                <div class="recommendation-card">
+                    <h3>${rec.title}</h3>
+                    <p>${rec.description}</p>
+                    <div style="margin-top: 1rem;">
+                        <strong>Recommended Colleges:</strong>
+                        <ul style="list-style: none; padding: 0; margin-top: 0.5rem;">
+                            ${rec.colleges.map(col => `<li style="padding: 0.3rem 0;"><i class="fas fa-university" style="color: var(--primary-color);"></i> ${col}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Check auth state
+        import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loadCareerGuidance();
+            }
+        });
+    </script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+

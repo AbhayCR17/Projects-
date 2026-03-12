@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Details - EduFinder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduFinder</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="colleges.html">Colleges</a></li>
+                <li><a href="aptitude-test.html">Aptitude Test</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="college-detail">
+        <div class="container">
+            <div id="collegeContent">
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary-color);"></i>
+                    <p>Loading college details...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { db } from './js/firebase-config.js';
+        import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        
+        // Sample college data (same as in colleges.js)
+        const sampleColleges = {
+            '1': {
+                name: 'Indian Institute of Technology Delhi',
+                location: 'New Delhi, India',
+                region: 'India',
+                type: 'Engineering',
+                ranking: 1,
+                annualFee: 200000,
+                housingFee: 50000,
+                entranceExam: 'JEE',
+                courses: ['Computer Science', 'Mechanical Engineering', 'Electrical Engineering'],
+                placementRate: 95,
+                scholarshipAvailable: true,
+                description: 'Premier engineering institute in India',
+                eligibility: 'JEE Advanced qualified, Minimum 75% in 12th grade',
+                placementOptions: 'Top companies like Google, Microsoft, Amazon, etc.',
+                housingFacilities: 'On-campus hostels with modern amenities',
+                scholarshipSchemes: 'Merit-based and need-based scholarships available',
+                supportServices: 'Career counseling, mental health support, academic tutoring',
+                rules: 'Strict attendance policy, academic integrity required'
+            },
+            '2': {
+                name: 'Indian Institute of Management Bangalore',
+                location: 'Bangalore, India',
+                region: 'India',
+                type: 'Management',
+                ranking: 2,
+                annualFee: 2300000,
+                housingFee: 150000,
+                entranceExam: 'CAT',
+                courses: ['MBA', 'Executive MBA', 'PGP'],
+                placementRate: 98,
+                scholarshipAvailable: true,
+                description: 'Top management institute in India',
+                eligibility: 'CAT score above 95 percentile, Bachelor degree required',
+                placementOptions: 'Leading consulting firms, banks, and corporations',
+                housingFacilities: 'Modern hostels with single and shared rooms',
+                scholarshipSchemes: 'Need-based financial aid available',
+                supportServices: 'Career services, alumni network, mentorship programs',
+                rules: 'Professional conduct expected, dress code for classes'
+            },
+            '3': {
+                name: 'Massachusetts Institute of Technology',
+                location: 'Cambridge, USA',
+                region: 'USA',
+                type: 'Engineering',
+                ranking: 1,
+                annualFee: 5000000,
+                housingFee: 800000,
+                entranceExam: 'SAT',
+                courses: ['Computer Science', 'Mechanical Engineering', 'Aerospace'],
+                placementRate: 99,
+                scholarshipAvailable: true,
+                description: 'World-renowned engineering university',
+                eligibility: 'SAT score 1500+, Strong academic record, Extracurricular activities',
+                placementOptions: 'Silicon Valley tech companies, research institutions',
+                housingFacilities: 'Diverse housing options including dorms and apartments',
+                scholarshipSchemes: 'Need-blind admission with generous financial aid',
+                supportServices: 'Comprehensive student support, research opportunities',
+                rules: 'Honor code, academic integrity, community standards'
+            },
+            '4': {
+                name: 'Stanford University',
+                location: 'Stanford, USA',
+                region: 'USA',
+                type: 'Both',
+                ranking: 3,
+                annualFee: 5500000,
+                housingFee: 900000,
+                entranceExam: 'SAT',
+                courses: ['Computer Science', 'MBA', 'Business Analytics'],
+                placementRate: 97,
+                scholarshipAvailable: true,
+                description: 'Leading university for technology and business',
+                eligibility: 'SAT/ACT scores, Strong essays, Letters of recommendation',
+                placementOptions: 'Tech startups, Fortune 500 companies, consulting firms',
+                housingFacilities: 'Residential colleges and themed houses',
+                scholarshipSchemes: 'Need-based financial aid, merit scholarships',
+                supportServices: 'Career center, health services, academic support',
+                rules: 'Fundamental standard, academic honesty required'
+            },
+            '5': {
+                name: 'University of Cambridge',
+                location: 'Cambridge, UK',
+                region: 'UK',
+                type: 'Both',
+                ranking: 5,
+                annualFee: 3500000,
+                housingFee: 600000,
+                entranceExam: 'Other',
+                courses: ['Engineering', 'Business', 'Computer Science'],
+                placementRate: 96,
+                scholarshipAvailable: true,
+                description: 'Historic and prestigious university',
+                eligibility: 'A-levels or equivalent, Strong academic performance',
+                placementOptions: 'International corporations, research institutions',
+                housingFacilities: 'College-based accommodation system',
+                scholarshipSchemes: 'Various scholarships and bursaries available',
+                supportServices: 'Tutorial system, career services, student support',
+                rules: 'Academic regulations, college rules, code of conduct'
+            },
+            '6': {
+                name: 'Indian Institute of Technology Bombay',
+                location: 'Mumbai, India',
+                region: 'India',
+                type: 'Engineering',
+                ranking: 3,
+                annualFee: 210000,
+                housingFee: 55000,
+                entranceExam: 'JEE',
+                courses: ['Computer Science', 'Chemical Engineering', 'Civil Engineering'],
+                placementRate: 94,
+                scholarshipAvailable: true,
+                description: 'One of the top IITs in India',
+                eligibility: 'JEE Advanced qualified, Minimum 75% in 12th grade',
+                placementOptions: 'Leading tech companies, core engineering firms',
+                housingFacilities: 'Well-maintained hostels with mess facilities',
+                scholarshipSchemes: 'Merit-cum-means scholarships available',
+                supportServices: 'Counseling services, placement cell, academic support',
+                rules: 'Attendance requirements, disciplinary code'
+            }
+        };
+        
+        async function loadCollegeDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const collegeId = urlParams.get('id');
+            const contentDiv = document.getElementById('collegeContent');
+            
+            if (!collegeId) {
+                contentDiv.innerHTML = '<div class="alert alert-error">College ID not found</div>';
+                return;
+            }
+            
+            try {
+                // Try to load from Firebase first
+                const docRef = doc(db, 'colleges', collegeId);
+                const docSnap = await getDoc(docRef);
+                
+                let college = null;
+                if (docSnap.exists()) {
+                    college = { id: docSnap.id, ...docSnap.data() };
+                } else if (sampleColleges[collegeId]) {
+                    college = { id: collegeId, ...sampleColleges[collegeId] };
+                } else {
+                    contentDiv.innerHTML = '<div class="alert alert-error">College not found</div>';
+                    return;
+                }
+                
+                displayCollegeDetails(college);
+            } catch (error) {
+                console.error('Error loading college:', error);
+                // Fallback to sample data
+                if (sampleColleges[collegeId]) {
+                    displayCollegeDetails({ id: collegeId, ...sampleColleges[collegeId] });
+                } else {
+                    contentDiv.innerHTML = '<div class="alert alert-error">Error loading college details</div>';
+                }
+            }
+        }
+        
+        function displayCollegeDetails(college) {
+            const contentDiv = document.getElementById('collegeContent');
+            
+            contentDiv.innerHTML = `
+                <div class="college-header">
+                    <h1>${college.name}</h1>
+                    <p><i class="fas fa-map-marker-alt"></i> ${college.location} | <i class="fas fa-trophy"></i> Ranking: #${college.ranking}</p>
+                    <p>${college.description}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Tuition & Fees</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Annual Tuition Fee</strong>
+                            ₹${college.annualFee.toLocaleString()}
+                        </div>
+                        <div class="info-item">
+                            <strong>Housing Fee (per year)</strong>
+                            ₹${college.housingFee.toLocaleString()}
+                        </div>
+                        <div class="info-item">
+                            <strong>Total Estimated Cost</strong>
+                            ₹${(college.annualFee + college.housingFee).toLocaleString()}
+                        </div>
+                        ${college.scholarshipAvailable ? '<div class="info-item"><strong>Scholarships</strong>Available</div>' : ''}
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Eligibility Requirements</h2>
+                    <p>${college.eligibility || 'Please contact the college for specific eligibility requirements.'}</p>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Entrance Exam</strong>
+                            ${college.entranceExam}
+                        </div>
+                        <div class="info-item">
+                            <strong>College Type</strong>
+                            ${college.type}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Available Courses</h2>
+                    <ul style="list-style: none; padding: 0;">
+                        ${college.courses.map(course => `<li style="padding: 0.5rem; background: var(--light-color); margin-bottom: 0.5rem; border-radius: 5px;"><i class="fas fa-book"></i> ${course}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Campus Placement Options</h2>
+                    <p>${college.placementOptions || 'Strong placement record with leading companies.'}</p>
+                    <div class="info-item">
+                        <strong>Placement Rate</strong>
+                        ${college.placementRate}%
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Housing Facilities</h2>
+                    <p>${college.housingFacilities || 'On-campus and off-campus housing options available.'}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Scholarship Schemes</h2>
+                    <p>${college.scholarshipSchemes || 'Various scholarship opportunities available. Contact the financial aid office for details.'}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Campus Support Services</h2>
+                    <p>${college.supportServices || 'Comprehensive student support services available.'}</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h2>Rules and Regulations</h2>
+                    <p>${college.rules || 'Standard academic and conduct policies apply.'}</p>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--light-color); border-radius: 10px;">
+                    <h3>Interested in this college?</h3>
+                    <p>Take our aptitude test to see if this college matches your profile!</p>
+                    <a href="aptitude-test.html" class="btn btn-primary" style="margin-top: 1rem;">Take Aptitude Test</a>
+                </div>
+            `;
+        }
+        
+        loadCollegeDetails();
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
